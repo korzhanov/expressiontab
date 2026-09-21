@@ -160,12 +160,16 @@
 
   async function deleteAnchore() {
     if (popping || listRemoving || deleted) return;
+    const goneUrl = url;
+    // Сразу гасим url — HostItem.liveNodeIndexes пересчитает groupToggleCount
+    // (до await chrome — иначе счётчик ждёт сеть)
+    nodesList.update((list) => clearUrlsInNodesList(list, goneUrl));
     // Bookmark + history (и дубли закладок по URL) — иначе снова в индексе
     try {
       if (typeof chrome !== "undefined") {
         await deleteDialUrl({
           chromeApi: chrome,
-          url,
+          url: goneUrl,
           bookmarkId: isBookmark ? id : null,
         });
       }
