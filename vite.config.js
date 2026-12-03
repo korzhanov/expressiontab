@@ -35,8 +35,9 @@ export default defineConfig({
   assetsDir: "assets",
   build: {
     rollupOptions: {
-      // Getter: chrome-extension плагин delete'ит input.manifest —
-      // свежий объект при каждом чтении (см. issue #1 / watch-build.mjs)
+      // Getter alone does not fix watch (#1): Vite keeps the emptied {} after
+      // the plugin deletes .manifest. ensure-deps applies
+      // scripts/patch-chrome-extension-watch.mjs to re-resolve when input is {}.
       get input() {
         return {
           manifest: resolve(__dirname, "src/manifest.json"),
