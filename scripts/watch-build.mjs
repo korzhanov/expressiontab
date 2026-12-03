@@ -1,9 +1,9 @@
 #!/usr/bin/env bun
 /**
  * Watch src/ → полный `vite build` в отдельном процессе.
- * `vite build --watch` ломается: vite-plugin-chrome-extension
- * удаляет rollupOptions.input.manifest и на rebuild не резолвит entry
- * → "You must supply options.input to rollup" (#1).
+ * После патча ensure-deps (`patch-chrome-extension-watch.mjs`, #1)
+ * `vite build --watch` тоже живёт; этот скрипт — запасной путь без
+ * долгоживущего Vite (чистый process на каждый rebuild).
  */
 import { watch } from "fs";
 import { spawn } from "child_process";

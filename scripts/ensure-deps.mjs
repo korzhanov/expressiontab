@@ -12,7 +12,12 @@ const pkgDir = join(root, "node_modules/vite-plugin-chrome-extension");
 const libEntry = join(pkgDir, "lib/index-cjs.js");
 
 if (existsSync(libEntry)) {
-  process.exit(0);
+  // lib/ на месте — всё равно накатываем watch-патч (#1), идемпотентно
+  const patch = spawnSync("bun", ["scripts/patch-chrome-extension-watch.mjs"], {
+    cwd: root,
+    stdio: "inherit",
+  });
+  process.exit(patch.status === 0 ? 0 : 1);
 }
 
 console.warn(
@@ -40,6 +45,13 @@ if (r.status !== 0 || !existsSync(libEntry)) {
   console.error(
     "[ensure-deps] Не удалось восстановить vite-plugin-chrome-extension. Запусти: npm install vite-plugin-chrome-extension@0.0.7 --save-dev"
   );
+  process.exit(1);
+}
+const patch = spawnSync("bun", ["scripts/patch-chrome-extension-watch.mjs"], {
+  cwd: root,
+  stdio: "inherit",
+});
+if (patch.status !== 0) {
   process.exit(1);
 }
 console.warn("[ensure-deps] OK");
