@@ -40,4 +40,13 @@ describe("AnchoreItem lined title + delete", () => {
     // scheduleClose идёт через closeMenu, не только multiButton=false
     expect(src).toMatch(/scheduleCloseMenu[\s\S]*closeMenu\(\)/);
   });
+
+  it("lined row tooltip matches bubble: url + tip image, not disabled by titleVisible", () => {
+    expect(src).toContain("image={tipImageSrc}");
+    expect(src).toContain("wantTip: titleVisible");
+    expect(src).toContain("buildAnchorTooltip");
+    // Раньше tip был выкл. на titleVisible — теперь только меню/анимация
+    expect(src).not.toContain("disabled={titleVisible && !nested}");
+    expect(src).toContain("disabled={multiButton || popping || listRemoving}");
+  });
 });
