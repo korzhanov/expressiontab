@@ -198,6 +198,7 @@
       class="bubbleDot"
       class:child={bubble.kind === "child"}
       class:host={bubble.kind === "host"}
+      aria-label={host}
       class:groupable
       class:expanded
       class:bookmark={localBookmark}

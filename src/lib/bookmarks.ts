@@ -57,7 +57,8 @@ export function shouldIgnoreUrl(url: string | undefined | null): boolean {
 /** Host из URL; при битой ссылке — localhost, без throw. */
 export function getHostFromUrl(url: string): string {
   try {
-    return new URL(url).host.split(":")[0] || "localhost";
+    const host = new URL(url).host.split(":")[0] || "localhost";
+    return host.replace(/^www\./, "");
   } catch {
     return "localhost";
   }
